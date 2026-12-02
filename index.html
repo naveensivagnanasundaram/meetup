@@ -204,7 +204,7 @@ button {
 
     <div class="heart">💗</div>
 
-    <h1>Hey Beautiful! 🥰</h1>
+    <h1>Hey KAUSHALYA ! 🥰</h1>
 
     <p>I have a little question for you...</p>
 
@@ -235,13 +235,11 @@ button {
 
     <div class="heart">❤️</div>
 
-    <h1>Well, that's a good choice! 🎯</h1>
+    <h1> That's a good choice! 🎯</h1>
 
     <h2 style="color:#6743e8;">
         I knew you had good taste! 😉
     </h2>
-
-    <p>Don't worry, I've got the plans covered.</p>
 
     <h2>
         Dress code:
@@ -259,7 +257,8 @@ button {
 
     <div class="heart">🥰</div>
 
-    <h1>So, what's the plan? 👀</h1>
+    <h2>So, what's the plan </h2>
+    <h1>APPUHAMI !!! ? 😉 👀</h1>
 
     <p>Pick your kind of vibe! ❤️</p>
 
@@ -301,14 +300,14 @@ button {
     <h2 id="chosenDate"></h2>
 
     <p>
-       Think about it and let me know when you're free.
+       Your smile stays on my mind a little longer than it should.when the moment feels right I'd love to tell u why ! ❤️
     </p>
 
     <h2 style="color:#502cd4;">
          just looking forward to a little time together. ❤️
     </h2>
 
-    <p>Hope everything goes well for you. Take care and smile often! 😊</p>
+
 
     <button id="sendChoiceBtn" onclick="sendChoice()">
         Send my choice ❤️
@@ -415,19 +414,29 @@ function selectDate(activity) {
     document.getElementById("dateOptions").style.display = "none";
 
     document.getElementById("chosenDate").innerText =
-        "Your choice: " + activity;
+        "Your choosed: " + activity;
 
     document.getElementById("finalMessage").style.display = "block";
 }
 
 function sendChoice() {
 
-    // Replace with YOUR WhatsApp number
-    const myNumber = "94751584102";
+    const myNumber = "947XXXXXXXX";
 
-    const message =
-        "Hey! ❤️ My date choice is: " + selectedActivity +
-        "\nLooking forward to it! 😊";
+    let message;
+
+    if (selectedActivity === "Your Choice ✨") {
+
+        message =
+            "Hey! ❤️ I think I'll leave this one to you! 😉" +
+            "\nLooking forward to it! 😊";
+
+    } else {
+
+        message =
+            "Hey! ❤️ My choice is: " + selectedActivity +
+            "\nLooking forward to it! 😊";
+    }
 
     const whatsappURL =
         "https://wa.me/" + myNumber +
