@@ -309,21 +309,69 @@ button {
 
 
 
-    <button id="sendChoiceBtn" onclick="sendChoice()">
+    <!-- <button id="sendChoiceBtn" onclick="sendChoice()">
         Send my choice ❤️
-    </button>
+    </button> -->
 
 
 </div>
 
 
+
 <script>
 
+// ========================================
+// GOOGLE SHEETS ANALYTICS
+// ========================================
+
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwNOaW-te66Ry7GzlTbOOqnz5rajZPGuOYtYLVElomp2jp_YjVnKBnaTts9PfBqQT_DnQ/exec";
+
+// Create anonymous session ID
+let sessionId = sessionStorage.getItem("dateSession");
+
+if (!sessionId) {
+    sessionId = crypto.randomUUID();
+    sessionStorage.setItem("dateSession", sessionId);
+}
+
+// Track events in Google Sheets
+function trackEvent(event, details = "") {
+
+    const data = {
+        sessionId: sessionId,
+        event: event,
+        details: details
+    };
+
+    fetch(SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(data)
+    }).catch(error => {
+        console.error("Tracking error:", error);
+    });
+}
+
+
+// ========================================
+// PAGE OPENED
+// ========================================
+
+trackEvent("PAGE_OPENED", "Invitation page opened");
+
+
+// ========================================
 // MOVING MAYBE BUTTON
+// ========================================
 
 const noBtn = document.getElementById("noBtn");
 
 function moveButton() {
+
+    trackEvent("MAYBE_INTERACTION", "MAYBE button interaction");
 
     const padding = 15;
 
@@ -351,7 +399,9 @@ noBtn.addEventListener("touchstart", function(e) {
 noBtn.addEventListener("click", moveButton);
 
 
+// ========================================
 // FLOATING HEART ANIMATION
+// ========================================
 
 let heartInterval;
 
@@ -379,9 +429,13 @@ function startHearts() {
 }
 
 
+// ========================================
 // YES BUTTON ACTION
+// ========================================
 
 function sayYes() {
+
+    trackEvent("YES_CLICKED", "YES button selected");
 
     document.getElementById("mainCard").style.display = "none";
 
@@ -389,21 +443,21 @@ function sayYes() {
 
     startHearts();
 
-    // Move to activity selection after 3 seconds
-
     setTimeout(() => {
 
         document.getElementById("success").style.display = "none";
 
         document.getElementById("dateOptions").style.display = "block";
 
-    }, 5000);
+        trackEvent("ACTIVITY_SCREEN_OPENED", "Activity selection displayed");
 
+    }, 5000);
 }
 
 
+// ========================================
 // DATE ACTIVITY SELECTION
-
+// ========================================
 
 let selectedActivity = "";
 
@@ -411,17 +465,28 @@ function selectDate(activity) {
 
     selectedActivity = activity;
 
+    trackEvent("ACTIVITY_SELECTED", activity);
+
     document.getElementById("dateOptions").style.display = "none";
 
     document.getElementById("chosenDate").innerText =
-        "You choosed: " + activity;
+        "You chose: " + activity;
 
     document.getElementById("finalMessage").style.display = "block";
+
+    trackEvent("FINAL_SCREEN_OPENED", "Final message displayed");
 }
+
+
+// ========================================
+// WHATSAPP BUTTON
+// ========================================
 
 function sendChoice() {
 
-    const myNumber = "947XXXXXXXX";
+    if (!selectedActivity) return;
+
+    const myNumber = "94751584102";
 
     let message;
 
@@ -438,6 +503,9 @@ function sendChoice() {
             "\nLooking forward to it! 😊";
     }
 
+    // Record WhatsApp button click
+    trackEvent("WHATSAPP_CLICKED", selectedActivity);
+
     const whatsappURL =
         "https://wa.me/" + myNumber +
         "?text=" + encodeURIComponent(message);
@@ -445,8 +513,8 @@ function sendChoice() {
     window.open(whatsappURL, "_blank");
 }
 
-
 </script>
+
 
 </body>
 </html>
